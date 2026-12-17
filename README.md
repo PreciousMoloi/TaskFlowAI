@@ -1,407 +1,248 @@
-## TaskFlow AI 2.0.2
+TaskFlow AI 2.0.2
 
 AI-Assisted Task Extraction, Review and Management
 
-TaskFlow AI is a JavaScript-based task management application that transforms unstructured notes, meeting discussions and personal planning notes into structured, actionable tasks.
+TaskFlow AI is a JavaScript-based task management application that transforms unstructured notes, meeting discussions and personal planning notes into structured, actionable tasks. It combines local rule-based extraction, optional AI-provider integration, evidence validation and duplicate detection.
 
-The application combines rule-based extraction, optional AI-provider integration, evidence validation and duplicate detection. Its central design principle is human approval before task persistence: extracted tasks are presented as drafts, allowing users to review, edit, approve or discard proposed actions before they are saved.
-
-⸻
-
-Key Features
-
-* Intelligent task extraction: Converts unstructured notes into structured tasks containing titles, owners, due dates and priorities.
-* Human-in-the-loop approval: Presents extracted tasks as drafts that users can inspect, select, approve or discard.
-* Optional AI integration: Supports configurable OpenAI-compatible Chat Completions API providers.
-* Evidence-grounded AI validation: Checks proposed task evidence against the original notes before accepting AI-generated results.
-* Semantic duplicate detection: Identifies likely duplicate tasks using title normalisation, common synonym mapping and similarity comparisons.
-* Owner-aware matching: Considers assigned owners when comparing potential duplicates to reduce incorrect matches.
-* Server-side validation: Rechecks duplicate candidates and validates task data before saving.
-* Task management: Supports creating, editing, deleting, completing, filtering and sorting tasks.
-* Dashboard analytics: Displays task statistics and completion progress.
-* Local persistence: Stores approved tasks in a JSON file for the local demonstration environment.
-* Automated testing: Uses Node.js’s built-in test runner to verify core functionality and important edge cases.
-
-What’s New in Version 2.0.2
-
-This release focuses on improving task reliability and duplicate prevention.
-
-Semantic duplicate detection
-
-* Normalises task wording by removing punctuation, common filler words and explicit written date fragments.
-* Maps selected contact-related expressions, including “follow up with”, “get in touch with”, “reach out to” and “check with”, to a shared canonical action.
-* Compares named owners when evaluating possible duplicates.
-* Flags high-similarity matches for human review.
-* Leaves possible duplicate candidates unchecked by default.
-* Rechecks duplicates on the server during bulk approval, manual task creation and task editing.
-
-Improved AI review and validation
-
-* Extracted tasks remain unsaved until approved.
-* AI-generated tasks must include supporting source text found in the original notes.
-* Proposed owners must be supported by the supplied evidence.
-* Due dates are accepted only when the exact ISO date is present in the evidence.
-* Configured AI-provider errors are reported rather than silently presented as successful AI extraction.
-* The application remains usable without an API key through its local rule-based extraction mode.
+The application follows a human-in-the-loop approach: extracted tasks are presented as drafts, allowing users to review, edit, approve or discard proposed actions before they are saved.
 
 ⸻
 
-Technology Stack
+What’s New in 2.0.2
 
-Layer	Technology
-Frontend	HTML5, CSS3, Vanilla JavaScript
-Backend	Node.js, Express.js
-AI integration	OpenAI-compatible Chat Completions API
-Data persistence	JSON file storage
-Testing	Node.js built-in test runner
-Version control	Git and GitHub
-Development environment	Visual Studio Code
-
-Application Architecture
-
-TaskFlow AI follows a client-server architecture that separates the user interface, application logic, AI integration and data persistence.
-
-TaskFlow AI
-│
-├── Frontend
-│   ├── HTML
-│   ├── CSS
-│   └── Vanilla JavaScript
-│
-├── Backend
-│   ├── Node.js
-│   ├── Express.js
-│   └── REST API
-│
-├── AI Integration
-│   ├── Configurable AI Provider
-│   ├── Structured Task Extraction
-│   └── Evidence Validation
-│
-├── Task Processing
-│   ├── Task Normalisation
-│   ├── Duplicate Detection
-│   └── Server-side Validation
-│
-└── Data Persistence
-    └── JSON Storage
-
-Main application workflow
-
-1. A user enters unstructured notes.
-2. The application processes the notes using the local parser or configured AI provider.
-3. Extracted task candidates are returned as an unsaved draft.
-4. The application validates task information and supporting evidence.
-5. Duplicate detection compares candidates against saved tasks and other drafts.
-6. The user reviews, edits, selects or discards proposed tasks.
-7. Approved tasks undergo server-side validation before being persisted.
-8. The dashboard reflects the updated task information.
-
-This separation helps prevent unreviewed AI output from automatically modifying the user’s task list.
-
-⸻
-
-Getting Started
+* Human approval before saving: Extracted items appear as drafts with an owner, due date, priority and supporting source text. Users select which items to approve.
+* Genuine AI provider integration: Supports a configurable OpenAI-compatible Chat Completions endpoint, model and API key. Credentials remain on the server in .env.
+* Evidence-grounded AI results: The server checks that each AI-generated task’s source excerpt exists in the original notes, that proposed owners appear in the supporting evidence, and that due dates match an exact ISO date in the evidence.
+* Safer provider failures: Configured AI errors are reported instead of silently presenting local rule-based output as AI output.
+* Local demo mode: The application remains usable without an API key through conservative local extraction.
+* Duplicate prevention: Normalises task wording, ignores common filler words and written dates, and checks new drafts against saved tasks and one another. Likely matches are flagged for human review. The server rechecks duplicates during bulk saving, manual task creation and task editing.
+* Task management: Create, edit, delete, complete, filter and sort tasks, with persistence in a local JSON file.
+* Improved validation: Includes calendar-date validation and automated tests for AI response grounding and duplicate detection.
 
 Requirements
 
 * Node.js 18.17 or later (Node.js 20 LTS recommended).
 * npm.
-* Visual Studio Code or another code editor.
 * Internet access when using a hosted AI provider or loading Google Fonts.
 
-Check your installed versions:
+Check installed versions:
 
 node --version
 npm --version
 
-Installation
+Run Locally
 
-1. Clone the repository:
-
-git clone https://github.com/PreciousMoloi/TaskFlowAI.git
-
-2. Navigate into the project directory:
-
-cd TaskFlowAI
-
-3. Install the dependencies:
+1. Extract the project ZIP.
+2. Open the TaskFlowAI folder in Visual Studio Code.
+3. Open Terminal → New Terminal.
+4. Install dependencies:
 
 npm install
 
-4. Start the application:
+5. Start the application:
 
 npm start
 
-5. Open your browser and navigate to:
+6. Open the application in your browser:
 
 http://localhost:3000
 
-The application creates data/tasks.json automatically when required.
-
-Development mode
+The application creates data/tasks.json automatically. This file contains local application data and is excluded from Git.
 
 For automatic server restarts during development:
 
 npm run dev
 
-⸻
+Configure Genuine AI Extraction
 
-Configuring the AI Provider
+TaskFlow AI includes a real AI-provider integration. It requires an API key from a provider that supports the OpenAI-compatible Chat Completions API. No API key is included in this project.
 
-TaskFlow AI includes an optional integration with AI providers that support the OpenAI-compatible Chat Completions API.
+Configuration
 
-The integration requires a provider API key. No API key is included in the repository.
-
-Configuration steps
-
-1. Copy .env.example to a new file named .env.
-2. Open .env in your code editor.
-3. Configure your provider credentials:
+1. Copy .env.example to a new file named .env in the project root.
+2. Add your provider credentials and model settings:
 
 AI_API_KEY=your_provider_api_key
 AI_BASE_URL=https://api.openai.com/v1
 AI_MODEL=gpt-4o-mini
 PORT=3000
 
-4. Replace the placeholder API key with your own provider credentials.
-5. Save the file and restart the application.
+3. Replace the placeholder API key with your provider’s actual credentials.
+4. Save .env and restart the server.
+5. Check the application header for the AI connection status and configured model.
 
-Use the base URL and model name supplied by your chosen provider.
+For a compatible third-party provider, use the base URL and model name supplied by that provider. Not every provider supports JSON response mode.
 
-When correctly configured, the application should display the AI connection status and configured model.
+Security: .env is excluded by .gitignore. Never commit, screenshot, share or paste a real API key into GitHub, source code or a public application form. Do not expose the key in browser JavaScript. If a key is accidentally shared, revoke it with the provider and create a replacement.
 
-AI and local extraction modes
+AI and Local Extraction Behaviour
 
-AI mode
+* Without an API key, the application uses the local rule-based parser and identifies the result as local extraction.
+* With a valid API key, the application calls the configured AI model.
+* If the configured provider fails, the API reports an error rather than silently claiming that local output came from AI.
+* The model is instructed to return a concise summary and structured tasks, and to treat note content as untrusted source material.
+* The server checks that each AI-generated task includes a source excerpt found in the original notes. Proposed owners must appear in that excerpt, and due dates are accepted only when the exact ISO date appears in the evidence.
+* These checks reduce unsupported output but do not guarantee that an AI-generated task is correct. Users should review the evidence and approve only relevant tasks.
 
-When a valid provider configuration is available, the backend sends the original notes to the configured AI model and processes the structured response.
+How to Use the Organiser
 
-Local mode
+1. Paste meeting notes, a conversation transcript or a personal brain dump.
+2. Select Organise my notes.
+3. Read the summary and inspect each proposed task, owner, date, priority and source excerpt.
+4. Uncheck any item you do not want.
+5. Select Approve selected tasks to save the checked tasks, or Discard to reject the draft.
+6. Edit a saved task if its details need correction.
+7. Mark tasks complete as work is finished. Dashboard statistics and the progress ring update from saved task statuses.
 
-When no AI key is configured, the application uses its built-in rule-based extraction functionality.
+The review stage is intentional: AI output is a suggestion, not an instruction to modify the user’s task list without consent.
 
-The local parser is not a language model. It uses predefined patterns to identify common action wording, explicit dates and simple owner patterns.
+Duplicate Detection Behaviour
 
-Provider error handling
+TaskFlow compares canonicalised task wording rather than relying only on exact string equality.
 
-When a configured AI provider fails, the application reports the error rather than silently claiming that a local extraction result came from AI.
+The duplicate-detection process:
 
-Security considerations
-
-* API credentials are stored in the server-side .env file.
-* .env is excluded through .gitignore.
-* API keys must never be committed to GitHub.
-* Credentials must not be exposed through frontend JavaScript.
-* If an API key is accidentally published, revoke it and generate a replacement.
-
-⸻
-
-How to Use TaskFlow AI
-
-1. Open the application in your browser.
-2. Paste meeting notes, a conversation transcript or personal planning notes.
-3. Select Organise my notes.
-4. Review the generated summary and proposed tasks.
-5. Inspect each task’s title, owner, due date, priority and supporting source text.
-6. Select the tasks you want to approve.
-7. Select Approve selected tasks to save the approved tasks.
-8. Use Discard to reject an extraction draft.
-9. Edit, complete, filter, sort or delete saved tasks as necessary.
-
-The application requires human approval before extracted tasks are saved.
-
-⸻
-
-Duplicate Detection
-
-TaskFlow AI implements a deterministic duplicate-detection mechanism designed to identify repeated or closely related task commitments.
-
-How it works
-
-* Normalises task titles.
 * Removes punctuation and common filler words.
 * Ignores selected explicit written date fragments.
-* Maps selected contact-related synonyms to a common action.
-* Compares task wording using similarity and containment checks.
-* Considers named owners when evaluating possible matches.
-* Checks new candidates against existing tasks and other candidates in the same review.
-* Performs additional duplicate checks on the server before saving.
+* Maps common contact-related paraphrases, including “follow up with”, “get in touch with”, “reach out to” and “check with”, to a shared contact action.
+* Compares named owners as context. When both tasks have different named owners, they are not treated as duplicates.
+* Treats exact canonical matches as duplicates.
+* Flags high-similarity matches as possible duplicates.
+* Displays the matching saved task in the organiser review panel and leaves possible duplicates unchecked by default.
+* Performs a second duplicate check during bulk saving and also checks manual task creation and editing.
 
-Example
+This is a deterministic synonym-and-similarity heuristic, not a language model or perfect understanding of intent. It currently covers a limited set of common contact and follow-up paraphrases. Unfamiliar synonyms and more complex intent may still be missed. Tasks with materially different wording may escape detection, while separate tasks with very similar titles may be flagged.
 
-Existing task	New task	Expected result
-Contact the supplier before Friday.	Follow up with the supplier before Friday.	Possible duplicate
-Contact the supplier before Friday.	Get in touch with the supplier before Friday.	Possible duplicate
-Contact the supplier. (Lebo)	Contact the supplier. (James)	Not considered a duplicate when both owners are identified
+Review potential matches and update an existing task when it represents the same commitment. Existing duplicates stored in data/tasks.json are not automatically deleted; remove them manually after checking them.
 
-Important limitations
+Local Extraction Limits
 
-Duplicate detection uses predefined synonym mappings and similarity heuristics. It does not provide unrestricted semantic understanding.
+The local parser is deliberately conservative and is not a language model.
 
-Unfamiliar synonyms, complex phrasing and similar tasks with different intentions may still produce missed matches or false positives.
+It recognises common action wording, explicit calendar dates and simple named-owner patterns. It can miss complex phrasing and may require human correction.
 
-Existing duplicate records are not automatically removed. Users should review potential matches and manage existing records manually.
+Relative dates such as “before Friday”, “next week”, “tomorrow” and “end of the month” are not converted into due dates because their meaning depends on context.
 
-⸻
-
-Local Extraction Limitations
-
-The local parser is deliberately conservative.
-
-It recognises selected action phrases, explicit calendar dates and simple named-owner patterns.
-
-It may not correctly interpret:
-
-* Complex sentence structures.
-* Unfamiliar action wording.
-* Relative dates such as “tomorrow”, “next week” and “before Friday”.
-* Ambiguous owner assignments.
-* Multiple independent actions expressed in one sentence.
-
-Shared owners such as “Thabo and Sarah” are represented as a single owner string.
-
-Users should review extracted tasks before approval.
-
-⸻
+Shared owners such as “Thabo and Sarah” are represented as one owner string.
 
 Sample Datasets
 
-The samples/ directory contains three example note sets:
+Three sample note sets are included in the samples/ directory:
 
-File	Description
-01-team-meeting.txt	Meeting actions, named owners, explicit dates and urgency.
-02-personal-planning.txt	Personal actions and relative-date examples.
-03-website-project.txt	Technical project actions and problem statements.
+1. 01-team-meeting.txt — Meeting actions, named owners, explicit dates and urgency.
+2. 02-personal-planning.txt — Personal actions and relative-date examples.
+3. 03-website-project.txt — Technical project actions and a problem statement that should not become a task.
 
-Use Load a sample in the application to populate the organiser and explore the extraction and review workflow.
+Use Load a sample to populate the organiser, then review the proposed tasks before approving them.
 
-⸻
+API Routes
 
-API Endpoints
+Method	Route	Purpose
+GET	/api/health	Server health and AI configuration status
+GET	/api/tasks	List saved tasks
+POST	/api/organize	Create an unsaved extraction draft
+POST	/api/tasks/check-duplicates	Compare draft tasks with saved tasks and one another
+POST	/api/tasks/bulk	Validate, deduplicate and save user-approved draft tasks
+POST	/api/tasks	Create a task manually
+PATCH	/api/tasks/:id	Update task fields or completion status
+DELETE	/api/tasks/:id	Delete a task
 
-The Express backend exposes the following REST API routes:
-
-Method	Endpoint	Purpose
-GET	/api/health	Checks server health and AI configuration status.
-GET	/api/tasks	Retrieves saved tasks.
-POST	/api/organize	Generates an unsaved task extraction draft.
-POST	/api/tasks/check-duplicates	Checks draft tasks against existing tasks and one another.
-POST	/api/tasks/bulk	Validates, deduplicates and saves approved tasks.
-POST	/api/tasks	Creates a task manually.
-PATCH	/api/tasks/:id	Updates task information or completion status.
-DELETE	/api/tasks/:id	Deletes a saved task.
-
-⸻
-
-Testing
-
-TaskFlow AI uses the Node.js built-in test runner.
+Automated Tests
 
 Run the automated test suite:
 
 npm test
 
-The tests cover core application logic, including:
+The test suite uses Node.js’s built-in test runner.
 
-* Task extraction.
-* Task normalisation.
-* Duplicate detection.
-* Owner-aware comparisons.
-* AI response handling.
-* Source-evidence validation.
-* Provider error handling.
-* Date validation.
+AI integration tests use mocked provider responses to test request construction, structured response handling, evidence grounding and provider error handling without spending API credits.
 
-AI integration tests use mocked provider responses. They do not require API credits and do not independently verify a live external AI-provider account or configuration.
+They do not prove that a live external provider account, key or model is configured correctly.
 
-Manual acceptance testing
+Manual Acceptance Checklist
 
-Use the following checklist when testing the application locally.
+After running the application locally, verify the following:
 
-* [ ]	Dashboard loads successfully.
-* [ ]	Correct AI or local extraction mode is displayed.
-* [ ]	Notes can be organised into unsaved drafts.
-* [ ]	Drafts display supporting source evidence.
-* [ ]	Unselected drafts are not saved.
-* [ ]	Approved drafts are saved successfully.
-* [ ]	Repeated tasks are flagged as possible duplicates.
-* [ ]	Similar contact-related task wording is recognised.
-* [ ]	Possible duplicates are unchecked by default.
-* [ ]	Server-side validation prevents duplicate writes.
-* [ ]	Manual task creation and editing check for duplicates.
-* [ ]	Discarding a draft does not save its tasks.
-* [ ]	Tasks can be edited, completed, filtered, sorted and deleted.
-* [ ]	Saved tasks persist after refreshing the browser and restarting the server.
-* [ ]	A live AI extraction works with a valid provider configuration.
-* [ ]	Invalid provider credentials produce a clear error.
+* [ ]	The dashboard loads and reports the correct AI or local mode.
+* [ ]	Notes can be organised into a draft without being saved immediately.
+* [ ]	Each draft displays its supporting source text.
+* [ ]	Unchecking a draft prevents it from being saved.
+* [ ]	Approving selected drafts saves only those tasks.
+* [ ]	Reorganising the same notes flags tasks that already exist.
+* [ ]	Similar task wording is flagged as a possible duplicate.
+* [ ]	Duplicate candidates are unchecked by default in the review panel.
+* [ ]	The server prevents duplicate writes even if browser-side review is bypassed.
+* [ ]	Manually adding or renaming a task to match an existing task returns a clear duplicate warning.
+* [ ]	Discard removes the draft without saving it.
+* [ ]	Tasks can be added, edited, completed, filtered, sorted and deleted.
+* [ ]	Saved tasks remain after refreshing the browser and restarting the server.
+* [ ]	A live AI extraction works with a valid provider key.
+* [ ]	An invalid provider key produces a clear error and does not silently save tasks.
 
-Only mark a manual test as complete after personally performing it.
+Do not mark a manual check complete until you have personally performed it.
 
-⸻
+Technical Design
 
-AI-Assisted Development Disclosure
+* Frontend: Semantic HTML, CSS and vanilla JavaScript.
+* Backend: Node.js and Express.
+* Persistence: JSON file storage for this single-user prototype.
+* AI: Configurable OpenAI-compatible Chat Completions API, called only from the server.
+* Validation: Server-side task validation and source-evidence checks for AI output.
+* Testing: Node.js built-in test runner with mocked AI-provider responses.
 
-ChatGPT was used as a development assistant during the development and refinement of TaskFlow AI.
+The JSON file is suitable for a local demonstration, not concurrent multi-user production use.
 
-AI assistance supported code review, debugging, implementation discussions, documentation improvements and the development of selected features.
+A production deployment should use a database, authentication, per-user data isolation, HTTPS, rate limiting, structured logging, backup and recovery, and a privacy review.
 
-The project retains its original JavaScript, Node.js, Express and JSON-based architecture rather than replacing it with a different framework.
+How AI Was Used During Development
 
-The implementation includes a human approval workflow, configurable server-side AI integration, evidence validation, duplicate detection and automated tests.
+ChatGPT was used as a development assistant to review the existing JavaScript project, discuss implementation options, and help revise the code and documentation.
 
-AI-generated suggestions were reviewed and incorporated into the project development process. The application still requires human oversight, and its extraction and duplicate-detection mechanisms have documented limitations.
+The generated changes were reviewed and incorporated into the existing vanilla JavaScript, Express and JSON-file architecture rather than replacing the project with a new framework.
 
-The live external AI-provider integration has not yet been independently verified using a live provider API key. Automated tests use mocked provider responses.
+The improvements in this version include:
 
-⸻
+* A draft-and-approval workflow so extracted tasks are not saved until approved.
+* Configurable server-side AI-provider integration.
+* Validation of AI source excerpts and proposed owners against the original notes.
+* Improved AI and local extraction mode reporting.
+* Additional automated tests using mocked provider responses.
+* Improved duplicate detection and owner-aware comparisons.
+* Documentation distinguishing automated tests from manual acceptance checks.
 
-Known Limitations and Future Improvements
+AI assistance supported development, but the application still requires human review. The local parser is rule-based, not a language model.
 
-TaskFlow AI is currently a local, single-user portfolio prototype.
+The live external AI-provider flow has not been verified with a live provider API key in this release. The automated test suite uses mocked provider responses. Run npm test and complete the manual acceptance checklist on the local machine before submission.
 
-It does not yet include:
+Important Limitations
 
-* User authentication and account management.
-* Multi-user access and data isolation.
-* Production database integration.
+TaskFlow AI is a portfolio prototype, not a production task-management service.
+
+It currently does not include:
+
+* User accounts or authentication.
+* Multi-user data isolation.
 * Cloud synchronisation.
 * Calendar integration.
-* Email or push notifications.
+* Email notifications.
 * Voice transcription.
-* Advanced unrestricted semantic duplicate detection.
+* A production database.
 
-Potential future improvements
+The AI provider is not bundled with the project and may incur usage charges under the user’s provider account.
 
-* Database integration using PostgreSQL or MySQL.
-* Secure user authentication and authorisation.
-* Multi-user task management.
-* Improved semantic matching.
-* Cloud deployment.
-* Automated CI/CD workflows.
-* Expanded integration and end-to-end testing.
-* Improved monitoring, logging and error reporting.
+AI may still misunderstand notes even when evidence checks pass. Review extracted actions before approving them.
 
-A production deployment would also require HTTPS, rate limiting, secure credential management, data backups, recovery procedures and a privacy review.
+Future improvements may include database integration, secure authentication, multi-user support, improved semantic matching, cloud deployment and expanded automated integration testing.
 
 ⸻
 
 Project Information
 
 Project: TaskFlow AI
-
 Version: 2.0.2
-
 Category: Full-stack JavaScript application / AI-assisted productivity tool
-
 Frontend: Vanilla JavaScript, HTML5 and CSS3
-
 Backend: Node.js and Express.js
-
-Repository: github.com/PreciousMoloi/TaskFlowAI
+Repository: PreciousMoloi/TaskFlowAI
 
 Developer: Precious Moloi
-
-⸻
-
-TaskFlow AI demonstrates the practical application of JavaScript development, REST API design, AI integration, data validation, task processing, duplicate detection, testing and human-centred software design.
