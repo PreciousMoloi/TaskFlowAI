@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-ai",
+  "version": "2.0.2",
+  "description": "An AI-powered personal organiser that turns messy notes into trackable action items.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

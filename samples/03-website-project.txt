@@ -1,0 +1,6 @@
+Website project notes
+The contact form is not sending messages reliably.
+James will test the form and report back by 18 December 2026.
+We must fix the mobile navigation urgently.
+Prepare a short demo for the stakeholder review.
+The team should check the accessibility labels.
