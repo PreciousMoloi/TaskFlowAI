@@ -1,6 +1,6 @@
-# TaskFlow AI 2.0 — Intelligent Personal Organiser
+# TaskFlow AI 2.0.2
 
-TaskFlow AI turns unstructured notes into reviewable action items. It helps a person or small team capture commitments, check owners and explicit dates, and track progress in one lightweight workspace.
+AI-Assisted Task Extraction, Review and Management
 
 ## What's new in 2.0
 
