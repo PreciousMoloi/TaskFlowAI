@@ -1,4 +1,4 @@
-TaskFlow AI 2.0.2
+##TaskFlow AI 2.0.2
 
 AI-Assisted Task Extraction, Review and Management
 
@@ -245,4 +245,4 @@ Frontend: Vanilla JavaScript, HTML5 and CSS3
 Backend: Node.js and Express.js
 Repository: PreciousMoloi/TaskFlowAI
 
-Developer: Precious Moloi
+##Developer: Precious Moloi
