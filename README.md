@@ -265,6 +265,10 @@ TaskFlow AI uses the built-in Node.js test runner:
 npm test
 ```
 
+All 25 tests pass, covering task extraction, date validation, grounded AI output, duplicate detection, paraphrases and owner matching:
+
+![Test results](screenshots/10-test-results.png)
+
 ---
 
 ## Manual Acceptance Checklist
